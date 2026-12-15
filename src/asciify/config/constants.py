@@ -26,4 +26,4 @@ HEIGHT_RATIO = 0.5
 
 DEFAULT_FONT = "cour.ttf"
 FALLBACK_FONT = "DejaVuSansMono.ttf"
-FONT_SIZE = 10
+FONT_SIZE = 14
