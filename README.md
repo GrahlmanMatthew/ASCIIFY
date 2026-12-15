@@ -7,7 +7,20 @@ Converts images into ASCII art using Python and OpenCV.
 
 ## Output
 
-![gus ASCII art](output/gus.png)
+<table>
+  <tr>
+    <th>Original</th>
+    <th>ASCII art</th>
+  </tr>
+  <tr>
+    <td><img src="inputs/gus.jpg" width="400"/></td>
+    <td><img src="output/gus.png" width="400"/></td>
+  </tr>
+  <tr>
+    <td><img src="inputs/gizmo.jpg" width="400"/></td>
+    <td><img src="output/gizmo.png" width="400"/></td>
+  </tr>
+</table>
 
 ## How it works
 
