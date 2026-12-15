@@ -18,15 +18,19 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 APP_NAME = "asciify"
+_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 
 
-def main() -> None:
-    logger.info("Starting %s v%s", APP_NAME, VERSION)
+def _resolve_inputs(input_path: str) -> list[Path]:
+    """Return a sorted list of image paths from a file or directory."""
+    p = Path(input_path)
+    if p.is_dir():
+        return sorted(f for f in p.iterdir() if f.suffix.lower() in _IMAGE_EXTENSIONS)
+    return [p]
 
-    parser = build_parser()
-    args = parser.parse_args()
 
-    grey = load_image(args.input, args.width)
+def _convert(path: Path, args, out_dir: Path) -> None:
+    grey = load_image(str(path), args.width)
     grey = adjust_contrast(grey, args.contrast, gamma=args.gamma)
 
     if args.mode == "edge":
@@ -38,18 +42,37 @@ def main() -> None:
     for line in rows:
         print(line)
 
-    stem = Path(args.input).stem
-    out_dir = Path("output")
-    out_dir.mkdir(exist_ok=True)
-
-    txt_path = out_dir / f"{stem}.txt"
+    txt_path = out_dir / f"{path.stem}.txt"
     txt_path.write_text("\n".join(rows), encoding="utf-8")
     logger.info("Text saved to %s", txt_path)
 
-    png_path = Path(args.output) if args.output else out_dir / f"{stem}.png"
+    png_path = (
+        Path(args.output)
+        if (args.output and not Path(args.input).is_dir())
+        else out_dir / f"{path.stem}.png"
+    )
     image = render_to_image(char_grid, invert=args.invert)
     image.save(png_path)
     logger.info("PNG saved to %s", png_path)
+
+
+def main() -> None:
+    logger.info("Starting %s v%s", APP_NAME, VERSION)
+
+    parser = build_parser()
+    args = parser.parse_args()
+
+    out_dir = Path("output")
+    out_dir.mkdir(exist_ok=True)
+
+    inputs = _resolve_inputs(args.input)
+    if not inputs:
+        logger.warning("No images found at %s", args.input)
+        return
+
+    for path in inputs:
+        logger.info("Converting %s", path.name)
+        _convert(path, args, out_dir)
 
 
 if __name__ == "__main__":

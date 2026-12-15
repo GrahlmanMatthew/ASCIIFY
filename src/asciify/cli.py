@@ -12,9 +12,9 @@ from asciify.config.settings import (
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="asciify",
-        description="Convert an image to ASCII art.",
+        description="Convert an image (or all images in a directory) to ASCII art.",
     )
-    parser.add_argument("input", help="Path to the source image")
+    parser.add_argument("input", help="Path to a source image or a directory of images")
     parser.add_argument(
         "--width", type=int, default=OUTPUT_WIDTH, help="Output width in characters"
     )
@@ -39,5 +39,5 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--invert", action="store_true", help="Invert for light-background terminals/output"
     )
-    parser.add_argument("--output", default=None, help="Output PNG path (optional)")
+    parser.add_argument("--output", default=None, help="Output PNG path (single-file mode only)")
     return parser
