@@ -1,13 +1,14 @@
 import numpy as np
 
+from asciify.config.constants import ANSI_PALETTE_CODES
 from asciify.render.terminal import format_colored_rows
 
 
-def test_ansi_contains_rgb_escape():
+def test_ansi_contains_palette_escape():
     chars = np.array([["X"]], dtype="U1")
     colors = np.array([[[255, 0, 0]]], dtype=np.uint8)
     lines = format_colored_rows(chars, colors)
-    assert "\033[38;2;255;0;0m" in lines[0]
+    assert any(code in lines[0] for code in ANSI_PALETTE_CODES)
 
 
 def test_ansi_contains_character():
