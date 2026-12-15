@@ -14,10 +14,15 @@ def _load_font(font_size: int) -> ImageFont.FreeTypeFont:
 
 
 def render_to_image(
-    char_grid: np.ndarray, invert: bool = False, font_size: int = FONT_SIZE
+    char_grid: np.ndarray,
+    invert: bool = False,
+    font_size: int = FONT_SIZE,
+    color_array: np.ndarray | None = None,
 ) -> Image.Image:
     """Render a (H, W) U1 character array to a PIL RGB Image.
 
+    color_array: optional (H, W, 3) uint8 RGB — colours each character with
+    its original pixel colour. When None, uses white-on-black (or inverted).
     Returns the image; does not write to disk.
     """
     font = _load_font(font_size)
@@ -26,19 +31,18 @@ def render_to_image(
     cell_h = bbox[3] - bbox[1]
 
     rows, cols = char_grid.shape
-    img_w = cols * cell_w
-    img_h = rows * cell_h
-
     bg = (255, 255, 255) if invert else (0, 0, 0)
     fg = (0, 0, 0) if invert else (255, 255, 255)
 
-    image = Image.new("RGB", (img_w, img_h), color=bg)
+    image = Image.new("RGB", (cols * cell_w, rows * cell_h), color=bg)
     draw = ImageDraw.Draw(image)
 
     for r in range(rows):
         for c in range(cols):
-            x = c * cell_w
-            y = r * cell_h
-            draw.text((x, y), char_grid[r, c], font=font, fill=fg)
+            if color_array is not None:
+                fill = tuple(int(v) for v in color_array[r, c])
+            else:
+                fill = fg
+            draw.text((c * cell_w, r * cell_h), char_grid[r, c], font=font, fill=fill)
 
     return image

@@ -36,3 +36,13 @@ def test_light_background_when_inverted():
     image = render_to_image(grid, invert=True)
     pixel = image.getpixel((0, 0))
     assert pixel == (255, 255, 255)
+
+
+def test_color_array_uses_pixel_colors():
+    grid = _make_grid(2, 2, "X")
+    # All pixels pure red
+    colors = np.full((2, 2, 3), [255, 0, 0], dtype=np.uint8)
+    image = render_to_image(grid, color_array=colors)
+    assert image.mode == "RGB"
+    # Background stays black
+    assert image.getpixel((0, 0)) == (0, 0, 0)
