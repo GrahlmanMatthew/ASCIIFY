@@ -1,0 +1,21 @@
+[project]
+name = "asciify"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "opencv-python-headless",
+    "numpy",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "pre-commit"]
+
+[project.scripts]
+asciify = "asciify.__main__:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
