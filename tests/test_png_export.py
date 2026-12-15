@@ -40,9 +40,12 @@ def test_light_background_when_inverted():
 
 def test_color_array_uses_palette_colors():
     from asciify.config.constants import ANSI_PALETTE_RGB
+
     grid = _make_grid(2, 2, "X")
     colors = np.full((2, 2, 3), [255, 0, 0], dtype=np.uint8)
     image = render_to_image(grid, color_array=colors)
     assert image.mode == "RGB"
     # Background pixel should still be black
-    assert image.getpixel((0, 0)) == (0, 0, 0) or tuple(image.getpixel((0, 0))) in set(map(tuple, ANSI_PALETTE_RGB))
+    assert image.getpixel((0, 0)) == (0, 0, 0) or tuple(image.getpixel((0, 0))) in set(
+        map(tuple, ANSI_PALETTE_RGB)
+    )

@@ -3,7 +3,7 @@ import numpy as np
 from asciify.config.constants import ANSI_PALETTE_CODES, ANSI_PALETTE_RGB
 
 _PALETTE = np.array(ANSI_PALETTE_RGB, dtype=np.float32)  # (N, 3)
-_CODES = np.array(ANSI_PALETTE_CODES)                    # (N,)
+_CODES = np.array(ANSI_PALETTE_CODES)  # (N,)
 
 
 def quantize_colors(color_array: np.ndarray) -> np.ndarray:
@@ -13,9 +13,9 @@ def quantize_colors(color_array: np.ndarray) -> np.ndarray:
     Returns:     (H, W, 3) uint8 RGB using palette values only.
     """
     h, w, _ = color_array.shape
-    flat = color_array.reshape(-1, 3).astype(np.float32)          # (H*W, 3)
+    flat = color_array.reshape(-1, 3).astype(np.float32)  # (H*W, 3)
     distances = np.abs(flat[:, None, :] - _PALETTE[None, :, :]).sum(axis=2)  # (H*W, N)
-    nearest = distances.argmin(axis=1)                             # (H*W,)
+    nearest = distances.argmin(axis=1)  # (H*W,)
     return _PALETTE[nearest].astype(np.uint8).reshape(h, w, 3)
 
 
