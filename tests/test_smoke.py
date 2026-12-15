@@ -4,4 +4,4 @@ import asciify
 
 
 def test_package_version() -> None:
-    assert asciify.VERSION == "0.1.0"
+    assert asciify.VERSION == "1.0.0"
