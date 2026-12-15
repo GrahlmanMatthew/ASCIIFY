@@ -62,7 +62,7 @@ def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
 
-    out_dir = Path("output")
+    out_dir = Path(args.outdir)
     out_dir.mkdir(exist_ok=True)
 
     inputs = _resolve_inputs(args.input)

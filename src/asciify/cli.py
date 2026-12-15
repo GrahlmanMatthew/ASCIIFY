@@ -40,4 +40,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--invert", action="store_true", help="Invert for light-background terminals/output"
     )
     parser.add_argument("--output", default=None, help="Output PNG path (single-file mode only)")
+    parser.add_argument(
+        "--outdir", default="output", help="Directory for output files (default: output/)"
+    )
     return parser
