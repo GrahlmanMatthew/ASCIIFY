@@ -44,11 +44,6 @@ def _convert(path: Path, args, out_dir: Path) -> None:
     for line in rows:
         print(line)
 
-    plain_rows = ["".join(row) for row in char_grid]
-    txt_path = out_dir / f"{path.stem}.txt"
-    txt_path.write_text("\n".join(plain_rows), encoding="utf-8")
-    logger.info("Text saved to %s", txt_path)
-
     png_path = (
         Path(args.output)
         if (args.output and not Path(args.input).is_dir())

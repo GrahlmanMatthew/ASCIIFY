@@ -16,7 +16,7 @@ def test_defaults(parser, tmp_path):
     assert args.style == "classic"
     assert args.invert is False
     assert args.mode == "image"
-    assert args.contrast == "gamma"
+    assert args.contrast == "clahe"
 
 
 def test_invert_flag(parser, tmp_path):

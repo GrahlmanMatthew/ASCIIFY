@@ -5,13 +5,15 @@ Converts images into ASCII art using Python and OpenCV.
 [![CI](https://github.com/GrahlmanMatthew/ASCIIFY/actions/workflows/ci.yml/badge.svg)](https://github.com/GrahlmanMatthew/ASCIIFY/actions/workflows/ci.yml)
 ![GitHub release](https://img.shields.io/github/v/release/GrahlmanMatthew/ASCIIFY)
 
-<!-- Demo: add side-by-side comparison image here before opening the PR -->
+## Output
+
+![gus ASCII art](output/gus.png)
 
 ## How it works
 
-Each pixel's brightness is mapped to a character whose visual density matches it — dark areas use dense characters like `@` and `#`, light areas use sparse ones like `.` and space. A contrast step (gamma or CLAHE) spreads the brightness range across the full character ramp before mapping, so the full character set gets used even on flat images.
+Each pixel's brightness is mapped to a character whose visual density matches it — dark areas use dense characters like `@` and `#`, light areas use sparse ones like `.` and space. A contrast step (CLAHE by default) spreads the brightness range across the full character ramp before mapping, so the full character set gets used even on flat images.
 
-The image is resized to the target character width, with the height scaled by 0.5 to compensate for the fact that terminal characters are roughly twice as tall as they are wide.
+The image is resized to the target character width, with the height scaled by 0.5 to compensate for the fact that terminal characters are roughly twice as tall as they are wide. Character colours are drawn from the original image using true-colour ANSI codes in the terminal and direct RGB in the PNG.
 
 Edge mode runs Canny detection, then picks directional characters (`/ \ | -`) from the Sobel gradient angle to draw a line-art outline.
 
@@ -32,11 +34,36 @@ uv pip install -e ".[dev]"
 
 ## Usage
 
+**Single image** — prints coloured ASCII art to the terminal and saves a PNG to `output/`:
+
 ```bash
 python -m asciify inputs/gus.jpg
-python -m asciify inputs/gus.jpg --width 80 --style detailed
-python -m asciify inputs/gus.jpg --mode edge
-python -m asciify inputs/gus.jpg --invert --output output/gus_light.png
+```
+
+**Custom width and style:**
+
+```bash
+python -m asciify inputs/gus.jpg --width 160 --style detailed
+```
+
+**Batch directory** — converts every image in a folder, one PNG per image:
+
+```bash
+python -m asciify inputs/
+```
+
+Output goes to `output/` by default; override with `--outdir`:
+
+```bash
+python -m asciify inputs/ --outdir results/
+```
+
+**Other options:**
+
+```bash
+python -m asciify inputs/gus.jpg --mode edge           # line-art outline
+python -m asciify inputs/gus.jpg --invert              # light background
+python -m asciify inputs/gus.jpg --output my_cat.png   # custom output path
 ```
 
 ## Configuration
@@ -46,10 +73,11 @@ python -m asciify inputs/gus.jpg --invert --output output/gus_light.png
 | `--width` | `120` | Output width in characters |
 | `--mode` | `image` | `image` or `edge` |
 | `--style` | `classic` | `classic`, `detailed`, `block`, `halftone` |
-| `--contrast` | `gamma` | `gamma` or `clahe` |
-| `--gamma` | `1.0` | Gamma value (gamma mode) |
+| `--contrast` | `clahe` | `gamma` or `clahe` |
+| `--gamma` | `1.0` | Gamma value (gamma mode only) |
 | `--invert` | off | Flip ramp for light backgrounds |
-| `--output` | `output/<stem>.png` | Custom PNG output path |
+| `--output` | `output/<stem>.png` | Custom PNG path (single image only) |
+| `--outdir` | `output` | Output directory (single or batch) |
 
 Environment variable overrides: `ASCIIFY_WIDTH`, `ASCIIFY_STYLE`, `ASCIIFY_CONTRAST`, `ASCIIFY_GAMMA`, `ASCIIFY_MODE`.
 

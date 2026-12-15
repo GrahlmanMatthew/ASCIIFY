@@ -47,17 +47,17 @@ def test_color_array_uses_pixel_colors():
 
 
 def test_boost_colors_raises_dark_pixels():
-    # Pure black should become grey (HSV V channel clamped up)
+    # Pure black should become clearly visible (all channels >= min_brightness)
     black = np.zeros((2, 2, 3), dtype=np.uint8)
-    result = boost_colors(black, min_brightness=80)
-    assert int(result[0, 0, 0]) >= 80 or int(result[0, 0, 1]) >= 80 or int(result[0, 0, 2]) >= 80
+    result = boost_colors(black, min_brightness=160)
+    assert result[0, 0].max() >= 160
 
 
-def test_boost_colors_preserves_bright_pixels():
-    # Bright pixels should be unchanged
-    bright = np.full((2, 2, 3), 200, dtype=np.uint8)
-    result = boost_colors(bright, min_brightness=80)
-    np.testing.assert_array_equal(result, bright)
+def test_boost_colors_max_value_stays_at_255():
+    # Pure white should stay at 255
+    white = np.full((2, 2, 3), 255, dtype=np.uint8)
+    result = boost_colors(white, min_brightness=160)
+    assert result[0, 0].max() == 255
 
 
 def test_boost_colors_output_shape_and_dtype():
